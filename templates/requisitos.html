@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisitos - Avaliação Formativa</title>
+    <style>
+        /* Estilos mantidos para referência */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: #fff;
+            text-align: center;
+            padding: 1em;
+        }
+
+        section {
+            max-width: 800px;
+            margin: 2em auto;
+            padding: 2em;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .acao-buttons {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .acao-buttons button {
+            width: 80px;
+            height: 60px;
+            padding: 5px;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #007bff;
+            color: #fff;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .erro-msg {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background-color: #ffe5e5;
+            color: #b02a37;
+            border-left: 5px solid #dc3545;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            animation: aparecerErro 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Requisitos - Avaliação Formativa de Python</h1>
+        <p>Cadastre e visualize os requisitos para a avaliação formativa em Python.</p>
+    </header>
+
+    <section>
+        
+        <!-- Formulário para cadastrar requisitos -->
+        <form action="/requisitos/post" method="post">
+            <label for="descricao">Descrição:</label>
+            <input type="text" id="descricao" name="desc">
+
+            <label for="nivel">Nível:</label>
+            <select id="nivel" name="nivel">
+                <option value="Básico">Básico</option>
+                <option value="Intermediário">Intermediário</option>
+                <option value="Avançado">Avançado</option>
+            </select>
+
+            <label for="valor">Valor:</label>
+            <input type="text" id="valor" name="valor">
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        {% if session['mensagem_erro'] %}
+        <div class="erro-msg">
+            <h1>{{session['mensagem_erro']}}</h1>
+        </div>
+        {% endif %}
+        <!-- Tabela de requisitos cadastrados -->
+        <h2>Requisitos Cadastrados:</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="min-width: 300px;">Descrição</th>
+                    <th>Nível</th>
+                    <th>Valor</th>
+                    <th>Situação</th>
+                    <th style="text-align: center;">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="listaRequisitos">
+                <!-- Requisitos serão adicionados-->
+                 {% for requisitos in req %}
+                <tr>
+                    <td>{{requisitos.descricao}}</td>
+                    <td>{{requisitos.nivel}}</td>
+                    <td>{{requisitos.valor}}</td>
+                    <td>{{requisitos.situacao}}</td>
+                    <td class="acao-buttons">
+                        <a href="/requisitos/delete/{{requisitos.cod_requisito}}"><button style="background-color: rgba(180, 50, 50, 0.868);">Deletar</button></a>
+                        <a href="/requisitos/alterar/{{requisitos.cod_requisito}}/{{requisitos.situacao}}">
+                            {% if requisitos.situacao == "Pendente" %}
+                            <button style="background-color: rgb(111, 172, 21);"><span>Marcar como Concluído</span></button>
+                            {% else %}    
+                            <button style="background-color: rgb(45, 2, 109);"><span>Marcar como Pendente</span></button>    
+                            {% endif %}    
+                        </a>
+                        <!-- <button style="background-color: rgb(45, 2, 109);">Marcar como Pendente</button> -->
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Avaliação Formativa de Python</p>
+    </footer>
+
+</body>
+</html>
